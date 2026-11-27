@@ -496,12 +496,13 @@ for i, s in enumerate(ALSO):
 FT = (0, 970, 1024, 1024)
 reg_panel("footer", FT)
 d.rectangle([0, 970, 1024, 971], fill=NAVY)
-txt((12, 976), "DATE CHECK — NOT 26 NOV, LEFT OUT: COP31 talks failed 22 Nov · Trump tariffs "
-     "announced 25 Nov · Ras Tanura + Riyadh strikes 25 Nov · Shenzhou-24 launched 25 Nov",
-     FB9, RED, FT)
-txt((12, 990), "Cairo tanker blast killed 31, 25 Nov · Cartagena hostages freed 25 Nov · "
-     "Australia–Solomon pact 25 Nov — every item above is a real story from another day.",
-     FR9, INK, FT)
+DC1 = ("DATE CHECK — NOT 26 NOV, LEFT OUT: COP31 talks failed 22 Nov · "
+       "Shenzhou-24 launched 25 Nov · Cairo tanker, 31 killed, 25 Nov")
+DC2 = ("Cartagena hostages freed 25 Nov · Australia–Solomon pact 25 Nov · "
+       "UK energy +26% 25 Nov · Huawei convicted 24 Nov — "
+       "every item above is a real story from another day.")
+txt((12, 976), DC1, FB9, RED, FT)
+txt((12, 990), DC2, FR9, INK, FT)
 txt((12, 1004), "SOURCES: REUTERS · AP · BBC · CNN · UKMTO · ONS · FCC · KCNA", FR8, GREY, FT)
 txt((1012, 1004), "REGIONS: N. AMERICA · MIDDLE EAST · EUROPE · EAST ASIA · SE ASIA · SOUTH ASIA · "
      "AFRICA · RUSSIA · GLOBAL MARKETS · SPACE", FR8, GREY, FT, anchor="ra")
@@ -545,6 +546,17 @@ for i in range(len(PINS)):
 # 6. story counts
 assert 3 + len(CARDS) + len(ALSO) == 50, "story count != 50"
 assert len(PIN_DEFS) == 10
+# 7. DATE CHECK: exactly the seven excluded stories, nothing banned
+_DC = DC1 + " " + DC2
+for _p in ["COP31 talks failed 22 Nov", "Shenzhou-24 launched 25 Nov",
+           "Cairo tanker, 31 killed", "Cartagena hostages freed 25 Nov",
+           "Australia–Solomon pact 25 Nov", "UK energy +26% 25 Nov",
+           "Huawei convicted 24 Nov"]:
+    assert _p in _DC, "DATE CHECK missing: %r" % _p
+for _b in ["tariffs announced", "Ras Tanura", "Riyadh"]:
+    assert _b not in _DC, "DATE CHECK contains banned %r" % _b
+assert "186" not in _DC and "161" not in _DC and "720" not in _DC, \
+    "DATE CHECK contains banned number"
 
 # ================= SAVE =================
 out = os.environ.get("OUT", "entry.png")
